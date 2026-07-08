@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
+// Static single-page site — no framework. index.html is the entry.
 export default defineConfig({
-  plugins: [react()],
+  build: {
+    outDir: 'dist',
+  },
 })

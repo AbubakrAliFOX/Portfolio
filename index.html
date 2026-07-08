@@ -1,46 +1,1314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg" href="Logo-white.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- OGP Tags -->
-    <title>Abubakr Eldaw</title>
+    <link rel="icon" type="image/svg+xml" href="/Logo-white.svg" />
+
+    <!-- Primary meta -->
+    <title>Abubakr Eldaw — Backend Software Engineer (.NET) | Riyadh</title>
     <meta
       name="description"
-      content="Full Stack Developer proficient in React, .NET and Laravel. Passionate about building robust web applications with a focus on usability and accessibility"
+      content="Backend Software Engineer (.NET) in Riyadh. I build and own backend systems for a multi-tenant SaaS platform serving 250+ restaurant brands — 78M+ orders processed. Depth in payments, high-performance reporting, and multi-tenant data at scale."
     />
+    <meta name="author" content="Abubakr Eldaw" />
+    <link rel="canonical" href="https://abubakrtech.com" />
+    <meta name="theme-color" content="#0b0e13" />
 
-    <!-- Facebook Meta Tags -->
+    <!-- Open Graph -->
     <meta property="og:url" content="https://abubakrtech.com" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Abubakr Eldaw" />
+    <meta
+      property="og:title"
+      content="Abubakr Eldaw — Backend Software Engineer (.NET) | Riyadh"
+    />
     <meta
       property="og:description"
-      content="Full Stack Developer proficient in React, .NET and Laravel. Passionate about building robust web applications with a focus on usability and accessibility"
+      content="I build and own backend systems for a multi-tenant SaaS platform serving 250+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, high-performance reporting, concurrency, and multi-tenant data at scale."
     />
     <meta
       property="og:image"
       content="https://res.cloudinary.com/dewpck9nt/image/upload/v1727545953/dmpqyea7shrvrtfbjio9.webp"
     />
 
-    <!-- Twitter Meta Tags -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="twitter:domain" content="abubakrtech.com" />
     <meta property="twitter:url" content="https://abubakrtech.com" />
-    <meta name="twitter:title" content="Abubakr Eldaw" />
+    <meta
+      name="twitter:title"
+      content="Abubakr Eldaw — Backend Software Engineer (.NET) | Riyadh"
+    />
     <meta
       name="twitter:description"
-      content="Full Stack Developer proficient in React, .NET and Laravel. Passionate about building robust web applications with a focus on usability and accessibility"
+      content="I build and own backend systems for a multi-tenant SaaS platform serving 250+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, high-performance reporting, and multi-tenant data at scale."
     />
     <meta
       name="twitter:image"
       content="https://res.cloudinary.com/dewpck9nt/image/upload/v1727545953/dmpqyea7shrvrtfbjio9.webp"
     />
-    <!-- End OGP Tags -->
+
+    <style>
+      :root {
+        --bg: #0b0e13;
+        --bg-soft: #0f131a;
+        --surface: #12171f;
+        --surface-2: #161c26;
+        --border: #ffffff12;
+        --border-strong: #ffffff26;
+        --text: #e7ebf0;
+        --text-muted: #97a2b2;
+        --text-faint: #6b7686;
+        --accent: #6ee7c7;
+        --accent-dim: #3f7d70;
+        --maxw: 1080px;
+        --radius: 14px;
+        --mono:
+          ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo,
+          Consolas, monospace;
+        --sans:
+          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        /* subtle blueprint grid — the single signature texture */
+        background-image:
+          linear-gradient(
+            to bottom,
+            rgba(110, 231, 199, 0.03),
+            transparent 220px
+          ),
+          radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size:
+          auto,
+          26px 26px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ::selection {
+        background: rgba(110, 231, 199, 0.22);
+        color: #fff;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 clamp(20px, 5vw, 40px);
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: rgba(11, 14, 19, 0.72);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        height: 62px;
+      }
+      .brand {
+        font-family: var(--mono);
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 26px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      .nav-links a {
+        transition: color 0.15s ease;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      @media (max-width: 680px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      /* ---------- Section scaffolding ---------- */
+      section {
+        padding: clamp(64px, 9vw, 104px) 0;
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 26px;
+      }
+      .eyebrow::before {
+        content: attr(data-num);
+        color: var(--text-faint);
+      }
+      .eyebrow::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: clamp(26px, 3.6vw, 34px);
+        margin-bottom: 14px;
+      }
+
+      .lead {
+        color: var(--text-muted);
+        max-width: 62ch;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding-top: clamp(56px, 8vw, 92px);
+        padding-bottom: clamp(40px, 6vw, 64px);
+      }
+      .hero-role {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 60px);
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        margin-bottom: 10px;
+      }
+      .hero-title {
+        font-size: clamp(17px, 2.4vw, 21px);
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-bottom: 28px;
+      }
+      .hero-title b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hero-lede {
+        font-size: clamp(18px, 2.3vw, 22px);
+        line-height: 1.55;
+        color: var(--text);
+        max-width: 40ch;
+        margin: 0 0 20px;
+        font-weight: 450;
+      }
+      .hero-support {
+        color: var(--text-muted);
+        max-width: 58ch;
+        margin: 0 0 22px;
+      }
+      .hero-support .k {
+        color: var(--text);
+      }
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-faint);
+        font-family: var(--mono);
+        margin-bottom: 34px;
+      }
+      .dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 22px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: var(--accent);
+        color: #05231c;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+      .btn:hover {
+        background: #8bf0d6;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(110, 231, 199, 0.18);
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .quiet-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 14px;
+        color: var(--text-muted);
+        font-family: var(--mono);
+      }
+      .quiet-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 2px;
+        border-bottom: 1px solid transparent;
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .quiet-links a:hover {
+        color: var(--text);
+        border-color: var(--accent-dim);
+      }
+      .quiet-links svg {
+        width: 15px;
+        height: 15px;
+        opacity: 0.85;
+      }
+
+      /* ---------- Metrics strip ---------- */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-top: clamp(44px, 6vw, 64px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--border);
+      }
+      .metric {
+        background: var(--bg-soft);
+        padding: 22px 20px;
+      }
+      .metric .num {
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 650;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+      .metric .num b {
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .metric .lbl {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        color: var(--text-faint);
+        margin-top: 6px;
+        line-height: 1.45;
+      }
+      @media (max-width: 760px) {
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ---------- Work cards ---------- */
+      .cards {
+        display: grid;
+        gap: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: clamp(24px, 3.2vw, 34px);
+        transition:
+          border-color 0.18s ease,
+          background 0.18s ease,
+          transform 0.18s ease;
+      }
+      .card:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+      }
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 18px;
+        margin-bottom: 14px;
+      }
+      .card-head h3 {
+        font-size: clamp(19px, 2.4vw, 23px);
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .card-idx {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent-dim);
+        font-weight: 500;
+      }
+      .role-tag {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: rgba(110, 231, 199, 0.08);
+        border: 1px solid rgba(110, 231, 199, 0.2);
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .card p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 15.5px;
+        line-height: 1.62;
+        max-width: 74ch;
+      }
+      .card p .k {
+        color: var(--text);
+      }
+
+      /* ---------- Writing / Talks ---------- */
+      .talks-lede {
+        margin-bottom: 30px;
+        font-size: clamp(17px, 2.1vw, 19px);
+        color: var(--text);
+        max-width: 60ch;
+      }
+      .talks-lede .ar {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .embed-shell {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+      .embed {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+      .embed iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .embed-caption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 18px;
+        align-items: center;
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--text-muted);
+        font-family: var(--mono);
+      }
+      .embed-caption a {
+        color: var(--text);
+        border-bottom: 1px solid var(--accent-dim);
+        padding-bottom: 1px;
+        transition: color 0.15s;
+      }
+      .embed-caption a:hover {
+        color: var(--accent);
+      }
+      .playlist-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .playlist-link svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* featured embed — capped so it never dominates the case studies */
+      .talks-featured {
+        max-width: 620px;
+      }
+
+      /* series rail — lightweight, horizontally scrollable episode cards */
+      .series-rail-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 46px 0 16px;
+      }
+      .series-rail-head .label {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .series-rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(208px, 230px);
+        gap: 14px;
+        overflow-x: auto;
+        padding-bottom: 14px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+      }
+      .series-rail::-webkit-scrollbar {
+        height: 8px;
+      }
+      .series-rail::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 999px;
+      }
+      .ep-card {
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition:
+          border-color 0.18s ease,
+          transform 0.18s ease,
+          background 0.18s ease;
+      }
+      .ep-card:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+        transform: translateY(-2px);
+      }
+      .ep-card.is-featured {
+        border-color: var(--accent-dim);
+      }
+      .ep-thumb {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+      .ep-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .ep-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        background: rgba(11, 14, 19, 0.68);
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+        backdrop-filter: blur(3px);
+        transition: background 0.18s ease;
+      }
+      .ep-card:hover .ep-play {
+        background: var(--accent);
+      }
+      .ep-play svg {
+        width: 15px;
+        height: 15px;
+        margin-left: 2px;
+        color: #fff;
+        transition: color 0.18s ease;
+      }
+      .ep-card:hover .ep-play svg {
+        color: #05231c;
+      }
+      .ep-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #05231c;
+        background: var(--accent);
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .ep-body {
+        padding: 12px 14px 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .ep-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent-dim);
+      }
+      .ep-title {
+        font-size: 14.5px;
+        color: var(--text);
+        line-height: 1.35;
+        font-weight: 550;
+      }
+
+      /* ---------- Skills ---------- */
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--border);
+      }
+      .skill-row {
+        background: var(--bg-soft);
+        padding: 20px clamp(20px, 2.6vw, 28px);
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 6px 18px;
+        align-items: baseline;
+      }
+      .skill-row dt {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .skill-row dd {
+        margin: 0;
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      @media (max-width: 760px) {
+        .skills {
+          grid-template-columns: 1fr;
+        }
+        .skill-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- Contact / footer ---------- */
+      #contact {
+        padding-bottom: clamp(48px, 6vw, 72px);
+      }
+      .contact-lede {
+        font-size: clamp(20px, 3vw, 28px);
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+        color: var(--text);
+        max-width: 22ch;
+        font-weight: 550;
+        margin-bottom: 26px;
+      }
+      .contact-lede b {
+        color: var(--accent);
+        font-weight: 550;
+      }
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 14px;
+        margin-bottom: 40px;
+      }
+      .contact-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 11px 17px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        color: var(--text);
+        font-family: var(--mono);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+      .contact-links a:hover {
+        border-color: var(--accent-dim);
+        background: var(--surface-2);
+      }
+      .contact-links svg {
+        width: 16px;
+        height: 16px;
+        opacity: 0.9;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0 46px;
+      }
+      .foot-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 30px;
+        font-size: 13.5px;
+        color: var(--text-faint);
+        font-family: var(--mono);
+        line-height: 1.7;
+      }
+      .foot-grid p {
+        margin: 0;
+        max-width: 52ch;
+      }
+      .foot-grid .accent {
+        color: var(--text-muted);
+      }
+    </style>
   </head>
+
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">abubakr<span>.</span>eldaw</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#writing">Writing</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero">
+        <div class="wrap">
+          <p class="hero-role">Backend Software Engineer&nbsp;·&nbsp;.NET</p>
+          <h1>Abubakr Eldaw</h1>
+          <p class="hero-title">
+            I design and own <b>backend systems</b> at the scale of a national
+            restaurant platform.
+          </p>
+
+          <p class="hero-lede">
+            I build and own backend systems for a multi-tenant SaaS platform
+            serving 250+&nbsp;restaurant brands across Saudi Arabia —
+            78M+&nbsp;orders processed, tens of thousands daily, peaking near
+            100,000.
+          </p>
+
+          <p class="hero-support">
+            Depth in <span class="k">payments</span>,
+            <span class="k">high-performance reporting</span>,
+            <span class="k">concurrency</span>, and
+            <span class="k">multi-tenant data at scale</span>, with full-stack
+            delivery in Angular. Core stack: .NET&nbsp;/&nbsp;ASP.NET&nbsp;Core,
+            SQL&nbsp;Server.
+          </p>
+
+          <p class="hero-meta">
+            <span class="dot" aria-hidden="true"></span>
+            Riyadh, Saudi Arabia &nbsp;·&nbsp; Software Engineer, Techasus
+            Arabia
+          </p>
+
+          <div class="cta-row">
+            <a class="btn" href="#work">
+              View selected work
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 5v14M5 12l7 7 7-7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <div class="quiet-links">
+              <a
+                href="https://github.com/AbubakrAliFOX"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"
+                  />
+                </svg>
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/abubakr-eldaw/"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9V9Z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                href="https://www.youtube.com/playlist?list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.1 4.8 12 4.8 12 4.8s-7.1 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.7.4 8.8.4 8.8.4s7.1 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5Zm-13 3.2V8.8L15.5 12 10 15.2Z"
+                  />
+                </svg>
+                YouTube
+              </a>
+              <a href="mailto:abubakra.eldaw@gmail.com">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path
+                    d="m3 7 9 6 9-6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Email
+              </a>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="num"><b>250+</b></div>
+              <div class="lbl">restaurant brands<br />on one platform</div>
+            </div>
+            <div class="metric">
+              <div class="num"><b>78M+</b></div>
+              <div class="lbl">orders processed<br />all-time</div>
+            </div>
+            <div class="metric">
+              <div class="num">~<b>100K</b></div>
+              <div class="lbl">orders/day<br />at peak</div>
+            </div>
+            <div class="metric">
+              <div class="num"><b>205M+</b></div>
+              <div class="lbl">transaction<br />line-items</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SELECTED WORK ===================== -->
+      <section id="work">
+        <div class="wrap">
+          <p class="eyebrow" data-num="01">Selected Work</p>
+          <h2>Systems I designed and built</h2>
+          <p class="lead" style="margin-bottom: 40px">
+            Five production systems on a proprietary multi-tenant platform.
+            Architecture, scale, and engineering trade-offs — the reasoning a
+            one-line résumé can only assert.
+          </p>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>
+                  <span class="card-idx">01</span> Reporting &amp;
+                  Sales-Aggregation Engine
+                </h3>
+                <span class="role-tag">Designed &amp; built</span>
+              </div>
+              <p>
+                Gave 250+ restaurant brands near-real-time sales insight.
+                Reports that previously ran against live transaction tables —
+                timing out and causing lock contention on the production
+                database — now return
+                <span class="k">a full year of data in under ~100ms</span>. A
+                standalone .NET engine pre-aggregates the full tenant base
+                (338K+ workdays, 205M+ transaction line-items) into
+                purpose-built summary tables, moving analytical load off the
+                transactional path so reporting no longer competes with
+                order-taking. Incremental, trigger-driven resync keeps every
+                tenant current.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3><span class="card-idx">02</span> Payment System</h3>
+                <span class="role-tag">Designed &amp; built</span>
+              </div>
+              <p>
+                Enabled the company to take online payments and onboard new
+                providers without a rebuild, on a design built for
+                <span class="k">money-correctness</span>. Provider-agnostic, and
+                engineered for the ways payments fail in practice — concurrent
+                operations, timeouts, disputes, and out-of-order events —
+                resolved by background reconciliation against the provider, a
+                full audit trail, and database-level guarantees so partial
+                failures can't silently corrupt money.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3><span class="card-idx">03</span> Call Center Web App</h3>
+                <span class="role-tag">Built end-to-end</span>
+              </div>
+              <p>
+                The tool call-center agents use to take orders across multiple
+                restaurant brands from one screen — now handling
+                <span class="k">450K+ orders across multiple brands</span>,
+                replacing an older system. Angular + .NET backend-for-frontend
+                that keeps auth tokens server-side so they never reach the
+                browser, multi-company sessions with PIN-based employee
+                identity, real-time updates, and full EN/AR RTL support.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>
+                  <span class="card-idx">04</span> White-Label Ordering Platform
+                </h3>
+                <span class="role-tag">Built end-to-end, incl. payments</span>
+              </div>
+              <p>
+                A customer-facing ordering app where
+                <span class="k">one codebase serves many restaurants</span>,
+                each with its own branding and menu. Angular + .NET
+                backend-for-frontend, a complete payment flow (card
+                save/verification, Apple Pay, refunds), and a customer
+                dispute-to-refund loop wired into the payment reconciliation
+                flow.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>
+                  <span class="card-idx">05</span> E-invoice Storage Offload (DB
+                  → S3)
+                </h3>
+                <span class="role-tag">Built</span>
+              </div>
+              <p>
+                Kept the core database fast as invoice volume grew by moving
+                e-invoice storage out of SQL Server into AWS S3 —
+                <span class="k"
+                  >migrating tens of millions of existing e-invoices</span
+                >
+                to object storage and taking heavy invoice blobs off the
+                transactional path.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== WRITING & TALKS ===================== -->
+      <section id="writing">
+        <div class="wrap">
+          <p class="eyebrow" data-num="02">Writing &amp; Talks</p>
+          <h2>Backend system design, in Arabic</h2>
+          <p class="talks-lede">
+            I teach backend system design in <span class="ar">Arabic</span> — a
+            long-form guest video series covering architecture foundations,
+            caching strategies, and database internals &amp; optimization.
+          </p>
+
+          <div class="talks-featured">
+            <div class="embed-shell">
+              <div class="embed">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/3NtnpYS69S0"
+                  title="Database #2 — Optimization Techniques | System Design Series (guest episode on Musab Khunaijir's channel)"
+                  loading="lazy"
+                  allow="
+                    accelerometer;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="embed-caption">
+              <span>Featured&nbsp;·&nbsp; Database #2 — Optimization Techniques</span>
+              <a
+                class="playlist-link"
+                href="https://www.youtube.com/playlist?list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.1 4.8 12 4.8 12 4.8s-7.1 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.7.4 8.8.4 8.8.4s7.1 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5Zm-13 3.2V8.8L15.5 12 10 15.2Z"
+                  />
+                </svg>
+                Full series on Musab Khunaijir's channel
+              </a>
+            </div>
+          </div>
+
+          <div class="series-rail-head">
+            <span class="label">The series · 5 episodes · Arabic</span>
+          </div>
+          <div
+            class="series-rail"
+            role="list"
+            aria-label="System Design Series episodes on Musab Khunaijir's channel"
+          >
+            <a
+              class="ep-card"
+              role="listitem"
+              href="https://www.youtube.com/watch?v=bk88MjoYzb8&amp;list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="ep-thumb">
+                <img
+                  src="https://i.ytimg.com/vi/bk88MjoYzb8/mqdefault.jpg"
+                  alt="Episode 1 — Introduction to System Design"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+                <span class="ep-play" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" /></svg
+                ></span>
+              </div>
+              <div class="ep-body">
+                <span class="ep-num">01</span>
+                <span class="ep-title">Introduction to System Design</span>
+              </div>
+            </a>
+
+            <a
+              class="ep-card"
+              role="listitem"
+              href="https://www.youtube.com/watch?v=N_w61K45zh4&amp;list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="ep-thumb">
+                <img
+                  src="https://i.ytimg.com/vi/N_w61K45zh4/mqdefault.jpg"
+                  alt="Episode 2 — Foundation"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+                <span class="ep-play" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" /></svg
+                ></span>
+              </div>
+              <div class="ep-body">
+                <span class="ep-num">02</span>
+                <span class="ep-title">Foundation</span>
+              </div>
+            </a>
+
+            <a
+              class="ep-card"
+              role="listitem"
+              href="https://www.youtube.com/watch?v=IaYr-_FhNDQ&amp;list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="ep-thumb">
+                <img
+                  src="https://i.ytimg.com/vi/IaYr-_FhNDQ/mqdefault.jpg"
+                  alt="Episode 3 — Caching Strategies"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+                <span class="ep-play" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" /></svg
+                ></span>
+              </div>
+              <div class="ep-body">
+                <span class="ep-num">03</span>
+                <span class="ep-title">Caching Strategies</span>
+              </div>
+            </a>
+
+            <a
+              class="ep-card"
+              role="listitem"
+              href="https://www.youtube.com/watch?v=olOhsa01TQ4&amp;list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="ep-thumb">
+                <img
+                  src="https://i.ytimg.com/vi/olOhsa01TQ4/mqdefault.jpg"
+                  alt="Episode 4 — Database #1"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+                <span class="ep-play" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" /></svg
+                ></span>
+              </div>
+              <div class="ep-body">
+                <span class="ep-num">04</span>
+                <span class="ep-title">Database #1</span>
+              </div>
+            </a>
+
+            <a
+              class="ep-card is-featured"
+              role="listitem"
+              href="https://www.youtube.com/watch?v=3NtnpYS69S0&amp;list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="ep-thumb">
+                <img
+                  src="https://i.ytimg.com/vi/3NtnpYS69S0/mqdefault.jpg"
+                  alt="Episode 5 — Database #2, Optimization Techniques"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+                <span class="ep-badge">Featured</span>
+                <span class="ep-play" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" /></svg
+                ></span>
+              </div>
+              <div class="ep-body">
+                <span class="ep-num">05</span>
+                <span class="ep-title">Database #2 — Optimization Techniques</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section id="skills">
+        <div class="wrap">
+          <p class="eyebrow" data-num="03">Skills</p>
+          <h2>Core stack</h2>
+          <dl class="skills" style="margin-top: 34px">
+            <div class="skill-row">
+              <dt>Languages</dt>
+              <dd>C#, SQL, JavaScript / TypeScript</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Backend</dt>
+              <dd>
+                .NET / ASP.NET Core, EF Core, SignalR, background services &amp;
+                queue-based processing
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Data</dt>
+              <dd>
+                SQL Server (schema design, indexing, query optimization,
+                multi-tenant migrations), Redis
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Frontend</dt>
+              <dd>Angular, Tailwind CSS, i18n / RTL</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Architecture</dt>
+              <dd>
+                Multi-tenant SaaS, CQRS / vertical-slice, backend-for-frontend,
+                eventually-consistent processing, provider abstractions
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Cloud</dt>
+              <dd>AWS S3</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section id="contact">
+        <div class="wrap">
+          <p class="eyebrow" data-num="04">Contact</p>
+          <p class="contact-lede">
+            Riyadh-based — always open to <b>connecting</b> with people building
+            ambitious backend systems across the Gulf.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:abubakra.eldaw@gmail.com">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path
+                  d="m3 7 9 6 9-6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              abubakra.eldaw@gmail.com
+            </a>
+            <a
+              href="https://www.linkedin.com/in/abubakr-eldaw/"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9V9Z"
+                />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/AbubakrAliFOX"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"
+                />
+              </svg>
+              GitHub
+            </a>
+            <a
+              href="https://www.youtube.com/playlist?list=PL2bPdWlmc2wau6ie0OyWfKLp3eyt8OYlr"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.1 4.8 12 4.8 12 4.8s-7.1 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.7.4 8.8.4 8.8.4s7.1 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5Zm-13 3.2V8.8L15.5 12 10 15.2Z"
+                />
+              </svg>
+              YouTube
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <p>
+          <span class="accent">Abubakr Eldaw</span> — Backend Software Engineer
+          (.NET), Riyadh.<br />
+          B.Sc. Electrical Engineering, Sudan University of Science and
+          Technology.<br />
+          CV available on request.
+        </p>
+        <p>
+          Arabic (native) · English · German<br />
+          © <span id="yr">2026</span>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

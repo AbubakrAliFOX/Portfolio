@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -10,7 +9,7 @@
     <title>Abubakr Eldaw — Backend Software Engineer (.NET) | Riyadh</title>
     <meta
       name="description"
-      content="Backend Software Engineer (.NET) in Riyadh. One of two engineers behind the entire backend of a multi-tenant SaaS serving 250+ restaurant brands — 78M+ orders processed. Depth in payments, high-performance reporting, and multi-tenant data at scale."
+      content="Backend Software Engineer (.NET) in Riyadh. One of two engineers behind the entire backend of a multi-tenant SaaS serving 280+ restaurant brands — 78M+ orders processed. Depth in payments, delivery logistics, high-performance reporting, and multi-tenant data at scale."
     />
     <meta name="author" content="Abubakr Eldaw" />
     <link rel="canonical" href="https://abubakrtech.com" />
@@ -25,7 +24,7 @@
     />
     <meta
       property="og:description"
-      content="One of two engineers behind the entire backend of a multi-tenant SaaS serving 250+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, high-performance reporting, concurrency, and multi-tenant data at scale."
+      content="One of two engineers behind the entire backend of a multi-tenant SaaS serving 280+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, delivery logistics, high-performance reporting, concurrency, and multi-tenant data at scale."
     />
     <meta
       property="og:image"
@@ -42,7 +41,7 @@
     />
     <meta
       name="twitter:description"
-      content="One of two engineers behind the entire backend of a multi-tenant SaaS serving 250+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, high-performance reporting, and multi-tenant data at scale."
+      content="One of two engineers behind the entire backend of a multi-tenant SaaS serving 280+ restaurant brands across Saudi Arabia — 78M+ orders processed. Depth in payments, delivery logistics, high-performance reporting, and multi-tenant data at scale."
     />
     <meta
       name="twitter:image"
@@ -443,6 +442,37 @@
         color: var(--text);
       }
 
+      /* ---------- Focus areas ---------- */
+      .areas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--border);
+      }
+      .area {
+        background: var(--bg-soft);
+        padding: 24px clamp(20px, 2.6vw, 26px);
+      }
+      .area h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+      }
+      .area p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      @media (max-width: 860px) {
+        .areas { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 560px) {
+        .areas { grid-template-columns: 1fr; }
+      }
+
       /* ---------- Writing / Talks ---------- */
       .talks-lede {
         margin-bottom: 30px;
@@ -750,8 +780,8 @@
       <div class="wrap nav">
         <a class="brand" href="#top">abubakr<span>.</span>eldaw</a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#work">Work</a>
-          <a href="#writing">Writing</a>
+          <a href="#work">Focus</a>
+          <a href="#teaching">Teaching</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -771,18 +801,19 @@
 
           <p class="hero-lede">
             One of two engineers behind the entire backend of a multi-tenant
-            SaaS serving 250+&nbsp;restaurant brands across Saudi Arabia —
+            SaaS serving 280+&nbsp;restaurant brands across Saudi Arabia —
             78M+&nbsp;orders processed, tens of thousands daily, peaking near
             100,000.
           </p>
 
           <p class="hero-support">
             Depth in <span class="k">payments</span>,
+            <span class="k">delivery logistics</span>,
             <span class="k">high-performance reporting</span>,
             <span class="k">concurrency</span>, and
             <span class="k">multi-tenant data at scale</span>, with full-stack
-            delivery in Angular. Core stack: .NET&nbsp;/&nbsp;ASP.NET&nbsp;Core,
-            SQL&nbsp;Server.
+            work in Angular. Core stack: .NET&nbsp;/&nbsp;ASP.NET&nbsp;Core,
+            SQL&nbsp;Server, AWS.
           </p>
 
           <p class="hero-meta">
@@ -793,7 +824,7 @@
 
           <div class="cta-row">
             <a class="btn" href="#work">
-              View selected work
+              What I work on
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -867,7 +898,7 @@
 
           <div class="metrics">
             <div class="metric">
-              <div class="num"><b>250+</b></div>
+              <div class="num"><b>280+</b></div>
               <div class="lbl">restaurant brands<br />on one platform</div>
             </div>
             <div class="metric">
@@ -880,124 +911,54 @@
             </div>
             <div class="metric">
               <div class="num"><b>205M+</b></div>
-              <div class="lbl">transaction<br />line-items</div>
+              <div class="lbl">line-items aggregated<br />for reporting</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===================== SELECTED WORK ===================== -->
+      <!-- ===================== FOCUS ===================== -->
       <section id="work">
         <div class="wrap">
-          <p class="eyebrow" data-num="01">Selected Work</p>
-          <h2>Systems I designed and built</h2>
-          <p class="lead" style="margin-bottom: 40px">
-            Five production systems on a proprietary multi-tenant platform.
-            Architecture, scale, and engineering trade-offs — the reasoning a
-            one-line résumé can only assert.
+          <p class="eyebrow" data-num="01">Focus</p>
+          <h2>What I work on</h2>
+          <p class="lead" style="margin-bottom: 34px">
+            The backend of a proprietary multi-tenant platform, end to end:
+            design through production.
           </p>
-
-          <div class="cards">
-            <article class="card">
-              <div class="card-head">
-                <h3>
-                  <span class="card-idx">01</span> Reporting &amp;
-                  Sales-Aggregation Engine
-                </h3>
-                <span class="role-tag">Designed &amp; built</span>
-              </div>
-              <p>
-                Gave 250+ restaurant brands near-real-time sales insight.
-                Reports that previously ran against live transaction tables —
-                timing out and causing lock contention on the production
-                database — now return
-                <span class="k">a full year of data in under 100ms</span>. A
-                standalone .NET engine pre-aggregates the full tenant base
-                (338K+ branch operating days, 205M+ transaction line-items) into
-                purpose-built summary tables, moving analytical load off the
-                transactional path so reporting no longer competes with
-                order-taking. Incremental, trigger-driven resync keeps every
-                tenant current.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <h3><span class="card-idx">02</span> Payment System</h3>
-                <span class="role-tag">Designed &amp; built</span>
-              </div>
-              <p>
-                Enabled the company to take online payments and onboard new
-                providers without a rebuild, on a design built for
-                <span class="k">money-correctness</span>. Provider-agnostic, and
-                engineered for the ways payments fail in practice — concurrent
-                operations, timeouts, disputes, and out-of-order events —
-                resolved by background reconciliation against the provider, a
-                full audit trail, and database-level guarantees so partial
-                failures can't silently corrupt money.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <h3><span class="card-idx">03</span> Call Center Web App</h3>
-                <span class="role-tag">Built end-to-end</span>
-              </div>
-              <p>
-                The tool call-center agents use to take orders across multiple
-                restaurant brands from one screen — now handling
-                <span class="k">450K+ orders</span>, replacing an older
-                system. Angular + .NET backend-for-frontend
-                that keeps auth tokens server-side so they never reach the
-                browser, multi-company sessions with PIN-based employee
-                identity, real-time updates, and full EN/AR RTL support.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <h3>
-                  <span class="card-idx">04</span> White-Label Ordering Platform
-                </h3>
-                <span class="role-tag">Built end-to-end, incl. payments</span>
-              </div>
-              <p>
-                A customer-facing ordering app where
-                <span class="k">one codebase serves many restaurants</span>,
-                each with its own branding and menu. Angular + .NET
-                backend-for-frontend, a complete payment flow (card
-                save/verification, Apple Pay, refunds), and a customer
-                dispute-to-refund loop wired into the payment reconciliation
-                flow.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <h3>
-                  <span class="card-idx">05</span> E-invoice Storage Offload (DB
-                  → S3)
-                </h3>
-                <span class="role-tag">Built</span>
-              </div>
-              <p>
-                Kept the core database fast as invoice volume grew by moving
-                e-invoice storage out of SQL Server into AWS S3 —
-                <span class="k"
-                  >migrating tens of millions of existing e-invoices</span
-                >
-                to object storage and taking heavy invoice blobs off the
-                transactional path.
-              </p>
-            </article>
+          <div class="areas">
+            <div class="area">
+              <h3>Payments</h3>
+              <p>Provider-agnostic online payments built for correctness, so failures can't silently corrupt money.</p>
+            </div>
+            <div class="area">
+              <h3>Reporting at scale</h3>
+              <p>Sales analytics for every brand, returning a full year of data in under 100ms.</p>
+            </div>
+            <div class="area">
+              <h3>Delivery dispatch</h3>
+              <p>Courier integrations with automatic failover, from map-drawn zones to the customer's door.</p>
+            </div>
+            <div class="area">
+              <h3>Ordering apps</h3>
+              <p>White-label storefronts and call-center tools, one codebase serving many restaurants.</p>
+            </div>
+            <div class="area">
+              <h3>Multi-tenant data</h3>
+              <p>Schema evolution and data integrity across 280+ tenant databases.</p>
+            </div>
+            <div class="area">
+              <h3>Cloud infrastructure</h3>
+              <p>Storage and image delivery on AWS, defined entirely as code.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ===================== WRITING & TALKS ===================== -->
-      <section id="writing">
+      <!-- ===================== TEACHING ===================== -->
+      <section id="teaching">
         <div class="wrap">
-          <p class="eyebrow" data-num="02">Writing &amp; Talks</p>
+          <p class="eyebrow" data-num="02">Teaching</p>
           <h2>Backend system design, in Arabic</h2>
           <p class="talks-lede">
             I teach backend system design in <span class="ar">Arabic</span> — a
@@ -1046,7 +1007,7 @@
           </div>
 
           <div class="series-rail-head">
-            <span class="label">The series · 5 episodes · Arabic</span>
+            <span class="label">The series · 7 episodes · Arabic</span>
           </div>
           <div
             class="series-rail"
@@ -1183,6 +1144,9 @@
                 <span class="ep-title">Database #2 — Optimization Techniques</span>
               </div>
             </a>
+
+            <!-- TODO: episodes 06 and 07. Copy an ep-card above and replace
+                 VIDEO_ID (in the href and thumbnail URL), the alt text and the title. -->
           </div>
         </div>
       </section>
@@ -1219,12 +1183,13 @@
               <dt>Architecture</dt>
               <dd>
                 Multi-tenant SaaS, CQRS / vertical-slice, backend-for-frontend,
-                eventually-consistent processing, provider abstractions
+                eventually-consistent processing, provider abstractions,
+                infrastructure as code
               </dd>
             </div>
             <div class="skill-row">
               <dt>Cloud</dt>
-              <dd>AWS S3</dd>
+              <dd>AWS (S3, CloudFront, Lambda, WAF, CloudFormation)</dd>
             </div>
           </dl>
         </div>
@@ -1304,7 +1269,7 @@
           (.NET), Riyadh.<br />
           B.Sc. Electrical Engineering, Sudan University of Science and
           Technology.<br />
-          CV available on request.
+          <a href="mailto:abubakra.eldaw@gmail.com?subject=CV%20request%20%E2%80%93%20abubakrtech.com" style="border-bottom: 1px solid var(--accent-dim)">CV available on request</a>.
         </p>
         <p>
           Arabic (native) · English · German<br />
